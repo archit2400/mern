@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-200 flex justify-center items-center h-screen">
+
+    <div class="bg-white p-6 w-96 border border-black">
+
+
+        <div class="mb-6">
+            <label class="block mb-1">Balance</label>
+            <div id="balance" class="border p-2">0</div>
+        </div>
+
+    
+        <div class="mb-6">
+            <label class="block mb-1">Amount</label>
+            <input id="amount" type="number" class="border p-2 w-full">
+        </div>
+
+        <div class="flex justify-between">
+            <button onclick="withdraw()" class="border px-4 py-2">
+                Withdraw
+            </button>
+
+            <button onclick="deposit()" class="border px-4 py-2">
+                Deposit
+            </button>
+        </div>
+
+    </div>
+
+<script>
+    let total = 0;
+
+    function deposit() {
+        let amt = Number(document.getElementById("amount").value);
+        total = total + amt;
+        document.getElementById("balance").innerText = total;
+        document.getElementById("amount").value = "";
+    }
+
+    function withdraw() {
+        let amt = Number(document.getElementById("amount").value);
+        total = total - amt;
+        document.getElementById("balance").innerText = total;
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!-- personal task
+peronal productivity app that manges to help activities  -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Productivity App</title>
+    
+</head>
+<body>
+
+<h2>Task Manager</h2>
+
+<input type="text" id="task" placeholder="Task name">
+<select id="priority">
+    <option value="High">High</option>
+    <option value="Low">Low</option>
+</select>
+<input type="date" id="date">
+<button onclick="addTask()">Add Task</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody id="taskList"></tbody>
+</table>
+
+<script>
+function addTask(){
+   
+    let task=document.getElementById("task").value;
+
+      let priority=document.getElementById("priority").value;
+       let date=document.getElementById("date").value;
+
+          if(task==="")return;
+           let row=document.createElement("tr");
+           row.className=priority==="High"?"high":"low";
+
+        row.innerHTML="<td>"+task+"</td><td>"+priority+"</td><td>"+date+"</td>";
+
+           document.getElementById("taskList").appendChild(row);
+                document.getElementById("task").value="";
+
+                document.getElementById("date").value="";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopWatch</title>
+</head>
+<body>
+    <h1 id="time">0</h1>
+
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+
+
+<script>
+let seconds = 0;
+let timer;
+
+function start(){
+    timer = setInterval(function(){
+        seconds++;
+        document.getElementById("time").innerText = seconds;
+    }, 1000);
+}
+
+function stop(){
+    clearInterval(timer);
+}
+
+
+</script>
+
+</body>
+</html>

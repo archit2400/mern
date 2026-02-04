@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="handleinncri()">click me</button>
+    Count: <span id="display">0</span><br>
+    <button onclick="handleinncrii()">click me</button>
+    Count: <span id="display1">0</span><br>
+    <button onclick="handleinncriii()">click me</button>
+    Count: <span id="display2">0</span>
+</body>
+<script>
+
+    let count = 0;
+    let count1 = 0;
+    let count2 = 0;
+    function handleinncri(){
+        count = count+1;
+        update();
+    }
+    function handleinncrii(){
+        count1 = count1+1;
+        update1();
+    }
+    function handleinncriii(){
+        count2 = count2+1;
+        update2();
+    }
+    function update() {
+            document.getElementById("display").innerText = count;
+        }
+    function update1() {
+            document.getElementById("display1").innerText = count1;
+        }
+    function update2() {
+            document.getElementById("display2").innerText = count2;
+        }
+</script>
+</html>

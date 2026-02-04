@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Power Calculator</title>
+</head>
+<body>
+
+    <input type="number" placeholder="Enter number" id="num" oninput="power()"><br><br>
+
+    <input type="text" id="sq"><br><br>
+ <input type="text" id="cube"><br><br>
+    <input type="text" id="four">
+
+<script>
+    function power(){
+        let n = Number(document.getElementById("num").value);
+
+        document.getElementById("sq").value = n * n;
+        document.getElementById("cube").value = n * n * n;
+        document.getElementById("four").value = n * n * n * n;
+    }
+</script>
+
+</body>
+</html>

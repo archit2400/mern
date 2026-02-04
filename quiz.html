@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz App</h1>
+       <form id="quizform">
+         <div class="card">
+            <div>What is the Capital of india?</div>
+            <label>Delhi
+                <input type="radio" name="q1" value="Delhi"/>
+            </label>
+            <label>Mumbai
+                <input type="radio" name="q1" value="Mumbai"/>
+            </label>
+            <label>Shimla
+                <input type="radio" name="q1" value="Shimla"/>
+            </label>
+            <label>Srinagar
+                <input type="radio" name="q1" value="Srinagar"/>
+            </label>
+        </div>
+
+         <div class="card">
+            <div>What is the Capital of Himachal?</div>
+            <label>Delhi
+                <input type="radio" name="q2" value="Delhi"/>
+            </label>
+            <label>Mumbai
+                <input type="radio" name="q2" value="Mumbai"/>
+            </label>
+            <label>Shimla
+                <input type="radio" name="q2" value="Shimla"/>
+            </label>
+            <label>Srinagar
+                <input type="radio" name="q2" value="Srinagar"/>
+            </label>
+        </div>
+
+         <div class="card">
+            <div>Which is best stack is used for web development?</div>
+            <label>Python
+                <input type="radio" name="q3" value="Python"/>
+            </label>
+            <label>MERN
+                <input type="radio" name="q3" value="MERN"/>
+            </label>
+            <label>c++/c
+                <input type="radio" name="q3" value="c++/c"/>
+            </label>
+            <label>kotlin
+                <input type="radio" name="q3" value="kotlin"/>
+            </label>
+        </div>
+
+         <div class="card">
+            <div>which of the following is hook in reactjs</div>
+            <label>useState
+                <input type="radio" name="q4" value="useState"/>
+            </label>
+            <label>useme
+                <input type="radio" name="q4" value="useme"/>
+            </label>
+            <label>useyou
+                <input type="radio" name="q4" value="useyou"/>
+            </label>
+            <label>None
+                <input type="radio" name="q4" value="none"/>
+            </label>
+        </div>
+         <div class="card">
+            <div>Which language is used in banks</div>
+            <label>Java
+                <input type="radio" name="q5" value="Java"/>
+            </label>
+            <label>c++
+                <input type="radio" name="q5" value="c++"/>
+            </label>
+            <label>Python
+                <input type="radio" name="q5" value="python"/>
+            </label>
+            <label>css
+                <input type="radio" name="q5" value="css"/>
+            </label>
+        </div>
+        <button type="submit">Submit☃️</button>
+        <div id = "result"></div>
+        </form>
+    </div>
+</body>
+<script>
+    const correctAns = {
+        q1: 'Delhi',
+        q2: 'Shimla',
+        q3: 'MERN',
+        q4: 'useState',
+        q5: 'Java'
+    };
+
+    const quizform = document.getElementById('quizform');
+    const result = document.getElementById('result');
+
+    quizform.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        let score = 0;
+        let count = 0;
+
+        for (let key in correctAns) {
+            count++;
+
+            const selected = document.querySelector(`input[name="${key}"]:checked`);
+
+            if (selected && selected.value === correctAns[key]) {
+                score++;
+            }
+        }
+
+        result.textContent = `Your score ${score} out of ${count}`;
+        result.style.color = "green";
+    });
+</script>
+
+</html> 
